@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluent English Masterclass 🌿</title>
+    <style>
+        :root {
+            --primary: #556B2F;       /* Olive Green */
+            --dark-olive: #3B4A20;  /* Dark Olive */
+            --light-olive: #8FBC8F; /* Soft Sage */
+            --bg-color: #F4F6F0;    /* Light Warm Background */
+            --card-bg: #FFFFFF;
+            --text-color: #2C3523;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            color: var(--dark-olive);
+            margin-bottom: 5px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+            border-top: 4px solid var(--primary);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--dark-olive);
+        }
+
+        .lesson-box {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: none;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-olive);
+        }
+
+        .audio-btn {
+            background-color: var(--light-olive);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-left: 8px;
+        }
+
+        ul {
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>English Learning Hub 🌿</h1>
+        <p>A to Z English Sikhien Aur Aetmaad Se Baat Karein</p>
+    </header>
+
+    <!-- Modules Grid -->
+    <div class="grid">
+        <div class="card" onclick="loadLesson('basic')">
+            <h3>1. A-Z Basic Grammar</h3>
+            <p>Tenses, Sentence Structure, and Foundation.</p>
+        </div>
+        <div class="card" onclick="loadLesson('daily')">
+            <h3>2. Daily Life Phrases</h3>
+            <p>Native speakers jaisay jumlay bolna sikhien.</p>
+        </div>
+        <div class="card" onclick="loadLesson('speaking')">
+            <h3>3. Confidence & Speaking</h3>
+            <p>Hesitation khatam karne aur practice ke tips.</p>
+        </div>
+    </div>
+
+    <!-- Lesson Content Display -->
+    <div id="lessonBox" class="lesson-box">
+        <h2 id="lessonTitle" style="color: var(--dark-olive);">Select a Lesson</h2>
+        <div id="lessonContent"></div>
+    </div>
+</div>
+
+<script>
+    const lessons = {
+        basic: {
+            title: "Module 1: Basic English Foundation",
+            content: `
+                <h3>Subject + Verb + Object (SVO Rule)</h3>
+                <p>English bolne ka sabse pehla rule yeh hai ki jumla hamesha SVO format mein hota hai.</p>
+                <ul>
+                    <li><b>Subject:</b> Kaam karne wala (I, You, He, She, They)</li>
+                    <li><b>Verb:</b> Action / Kaam (Eat, Speak, Work)</li>
+                    <li><b>Object:</b> Jis par kaam ho (English, Food, Car)</li>
+                </ul>
+                <p><b>Example:</b> "I speak English." 
+                    <button class="audio-btn" onclick="speak('I speak English')">🔊 Suno</button>
+                </p>
+            `
+        },
+        daily: {
+            title: "Module 2: Real Conversations (Native Phrases)",
+            content: `
+                <h3>Kitabi English vs Real English</h3>
+                <p>Angrezon se baat karte waqt simple aur natural phrases use karein:</p>
+                <ul>
+                    <li><b>Normal:</b> How are you? → <b>Native:</b> How's it going? 
+                        <button class="audio-btn" onclick="speak('How is it going?')">🔊</button></li>
+                    <li><b>Normal:</b> I am very busy. → <b>Native:</b> I'm swamped. 
+                        <button class="audio-btn" onclick="speak('I am swamped')">🔊</button></li>
+                    <li><b>Normal:</b> I understand you. → <b>Native:</b> I feel you. 
+                        <button class="audio-btn" onclick="speak('I feel you')">🔊</button></li>
+                </ul>
+            `
+        },
+        speaking: {
+            title: "Module 3: Speaking Practice & Fluency",
+            content: `
+                <h3>Fluency Ke 3 Rules:</h3>
+                <ol>
+                    <li><b>Stop Translating:</b> Urdu se English translation na karein, seedha English words sochein.</li>
+                    <li><b>Shadowing Technique:</b> Native speakers ko sunein aur foran unki tarah dohrayein.</li>
+                    <li><b>Daily Prompt:</b> Mirror ke samne 2 minute is topic par bolein: <i>"My Daily Routine"</i></li>
+                </ol>
+            `
+        }
+    };
+
+    function loadLesson(key) {
+        const box = document.getElementById('lessonBox');
+        const title = document.getElementById('lessonTitle');
+        const content = document.getElementById('lessonContent');
+
+        title.innerText = lessons[key].title;
+        content.innerHTML = lessons[key].content;
+        box.style.display = 'block';
+    }
+
+    // Text-to-Speech (Pronunciation Feature)
+    function speak(text) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        speechSynthesis.speak(utterance);
+    }
+</script>
+
+</body>
+</html>
